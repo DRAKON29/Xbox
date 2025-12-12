@@ -1,0 +1,292 @@
+---
+
+description: "Task list for implementation of algebraic calculator web application"
+---
+
+# Tasks: Калькулятор с поддержкой алгебраических и математических функций
+
+**Input**: Design documents from `/specs/001-калькулятор-алгебраических-функций/`
+**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+
+**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+
+**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+
+## Format: `[ID] [P?] [Story] Description`
+
+- **[P]**: Can run in parallel (different files, no dependencies)
+- **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
+- Include exact file paths in descriptions
+
+## Path Conventions
+
+- **Single project**: `index.html`, `css/`, `js/`, `tests/` at repository root
+- Paths shown below assume web project - adjust based on plan.md structure
+
+## Phase 1: Setup (Shared Infrastructure)
+
+**Purpose**: Project initialization and basic structure
+
+- [ ] T001 Create project structure per implementation plan in root directory
+- [ ] T002 [P] Create basic HTML structure in index.html
+- [ ] T003 [P] Create CSS directory and basic style.css file in css/style.css
+- [ ] T004 [P] Create JS directory and main.js file in js/main.js
+- [ ] T005 [P] Create LIB directory for dependencies in lib/
+- [ ] T006 [P] Create TESTS directory structure in tests/unit/ and tests/integration/
+
+---
+
+## Phase 2: Foundational (Blocking Prerequisites)
+
+**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
+
+**⚠️ CRITICAL**: No user story work can begin until this phase is complete
+
+- [ ] T007 Setup basic HTML structure with calculator interface elements in index.html
+- [ ] T008 [P] Implement CSS styling for responsive layout in css/style.css
+- [ ] T009 [P] Create JavaScript module structure in js/calculator.js
+- [ ] T010 [P] Create UI module in js/ui.js
+- [ ] T011 [P] Create locale module in js/locale.js
+- [ ] T012 [P] Integrate math.js library in lib/math.js
+- [ ] T013 [P] Create parser module in lib/parser.js
+- [ ] T014 Create data model structures based on data-model.md in js/models/
+- [ ] T015 Setup error handling and logging in js/utils/errorHandler.js
+
+**Checkpoint**: Foundation ready - user story implementation can now begin in parallel
+
+---
+
+## Phase 3: User Story 1 - Базовые арифметические операции (Priority: P1) 🎯 MVP
+
+**Goal**: Пользователь может выполнять базовые математические операции: сложение, вычитание, умножение, деление. Пользователь вводит выражение в виде "2 + 3" и видит результат "5" в отдельном поле.
+
+**Independent Test**: Можно протестировать независимо, введя простые арифметические выражения и проверив правильность результатов. Доставляет базовую функциональность калькулятора.
+
+### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+
+- [ ] T016 [P] [US1] Unit test for basic arithmetic operations in tests/unit/calculator.test.js
+- [ ] T017 [P] [US1] Integration test for UI interaction in tests/integration/ui.test.js
+
+### Implementation for User Story 1
+
+- [ ] T018 [P] [US1] Create calculator engine for basic operations in js/calculator.js
+- [ ] T019 [US1] Implement UI for input/output fields in index.html
+- [ ] T020 [US1] Implement UI for arithmetic buttons in index.html
+- [ ] T021 [US1] Connect UI buttons to calculator engine in js/ui.js
+- [ ] T022 [US1] Add keyboard input support for arithmetic operations in js/ui.js
+- [ ] T023 [US1] Add basic error handling for arithmetic operations in js/calculator.js
+- [ ] T024 [US1] Add Russian localization for basic errors in js/locale.js
+
+**Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
+
+---
+
+## Phase 4: User Story 2 - Поддержка скобок и приоритета операций (Priority: P2)
+
+**Goal**: Пользователь может использовать скобки в выражениях для управления порядком вычислений. Например, выражение "(2 + 3) * 4" должно вычисляться как 20, а не 14.
+
+**Independent Test**: Можно протестировать введением выражений со скобками и проверкой правильности результатов по сравнению с ручными вычислениями.
+
+### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+
+- [ ] T025 [P] [US2] Unit test for parentheses handling in tests/unit/calculator.test.js
+- [ ] T026 [P] [US2] Integration test for complex expressions in tests/integration/ui.test.js
+
+### Implementation for User Story 2
+
+- [ ] T027 [P] [US2] Enhance calculator engine to handle parentheses in js/calculator.js
+- [ ] T028 [P] [US2] Add parentheses buttons to UI in index.html
+- [ ] T029 [US2] Update expression parser to handle operator precedence in lib/parser.js
+- [ ] T030 [US2] Add keyboard input support for parentheses in js/ui.js
+- [ ] T031 [US2] Add error handling for unmatched parentheses in js/calculator.js
+
+**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
+
+---
+
+## Phase 5: User Story 3 - Расширенные математические функции (Priority: P3)
+
+**Goal**: Пользователь может использовать расширенные математические функции: возведение в степень, квадратный корень, тригонометрические функции, логарифмы и константы π и e.
+
+**Independent Test**: Можно протестировать каждую функцию отдельно, например, введя "sin(0)" и проверив, что результат равен "0", или "π" и проверив, что результат близок к 3.14159.
+
+### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+
+- [ ] T032 [P] [US3] Unit test for advanced math functions in tests/unit/calculator.test.js
+- [ ] T033 [P] [US3] Integration test for advanced function UI in tests/integration/ui.test.js
+
+### Implementation for User Story 3
+
+- [ ] T034 [P] [US3] Enhance calculator engine with exponentiation in js/calculator.js
+- [ ] T035 [P] [US3] Add trigonometric functions to calculator engine in js/calculator.js
+- [ ] T036 [P] [US3] Add logarithmic functions to calculator engine in js/calculator.js
+- [ ] T037 [P] [US3] Add constants (π, e) to calculator engine in js/calculator.js
+- [ ] T038 [P] [US3] Add square root function to calculator engine in js/calculator.js
+- [ ] T039 [US3] Add buttons for advanced functions to UI in index.html
+- [ ] T040 [US3] Add keyboard input support for advanced functions in js/ui.js
+- [ ] T041 [US3] Add Russian localization for advanced function errors in js/locale.js
+
+**Checkpoint**: All user stories should now be independently functional
+
+---
+
+## Phase 6: User Story 4 - Ввод с клавиатуры и виртуальных кнопок (Priority: P2)
+
+**Goal**: Пользователь может вводить выражения как с физической клавиатуры, так и с помощью виртуальных кнопок на экране.
+
+**Independent Test**: Можно протестировать ввод одного и того же выражения с клавиатуры и с помощью кнопок, проверив, что результаты совпадают.
+
+### Tests for User Story 4 (OPTIONAL - only if tests requested) ⚠️
+
+- [ ] T042 [P] [US4] Unit test for keyboard input handling in tests/unit/ui.test.js
+- [ ] T043 [P] [US4] Integration test comparing keyboard vs button input in tests/integration/ui.test.js
+
+### Implementation for User Story 4
+
+- [ ] T044 [US4] Enhance UI module with comprehensive keyboard support in js/ui.js
+- [ ] T045 [US4] Add keyboard event listeners for all calculator functions in js/ui.js
+- [ ] T046 [US4] Implement keyboard shortcuts for all buttons in js/ui.js
+- [ ] T047 [US4] Add input validation for keyboard input in js/ui.js
+
+**Checkpoint**: User Story 4 should now be functional and work independently
+
+---
+
+## Phase 7: User Story 5 - Адаптивный интерфейс (Priority: P2)
+
+**Goal**: Пользователь может использовать калькулятор на различных устройствах: настольных компьютерах, планшетах и мобильных телефонах, с одинаково удобным интерфейсом.
+
+**Independent Test**: Можно протестировать интерфейс в разных размерах окон браузера и на разных устройствах, проверив, что элементы интерфейса остаются удобными для использования.
+
+### Tests for User Story 5 (OPTIONAL - only if tests requested) ⚠️
+
+- [ ] T048 [P] [US5] Test UI responsiveness on different screen sizes in tests/integration/ui.test.js
+- [ ] T049 [P] [US5] Test touch interface on mobile devices in tests/integration/ui.test.js
+
+### Implementation for User Story 5
+
+- [ ] T050 [P] [US5] Create mobile-specific CSS in css/mobile.css
+- [ ] T051 [P] [US5] Create desktop-specific CSS in css/desktop.css
+- [ ] T052 [US5] Implement responsive design for calculator UI in index.html and css/style.css
+- [ ] T053 [US5] Optimize button sizes for touch devices in css/style.css
+- [ ] T054 [US5] Add media queries for different screen sizes in css/style.css
+
+**Checkpoint**: User Story 5 should now be functional and work independently
+
+---
+
+## Phase 8: Polish & Cross-Cutting Concerns
+
+**Purpose**: Improvements that affect multiple user stories
+
+- [ ] T055 [P] Documentation updates in README.md
+- [ ] T056 Add accessibility features in index.html and css/style.css
+- [ ] T057 Performance optimization across all modules in js/calculator.js
+- [ ] T058 [P] Additional unit tests (if requested) in tests/unit/
+- [ ] T059 Add support for angle units (degrees/radians) for trigonometric functions in js/calculator.js
+- [ ] T060 Add UI controls for angle unit selection in index.html
+- [ ] T061 Add Russian localization for all interface elements in js/locale.js
+- [ ] T062 Run quickstart.md validation
+- [ ] T063 Add error boundary checks for all edge cases in js/calculator.js
+- [ ] T064 Create user manual in docs/manual.md
+- [ ] T065 Final integration testing across all user stories in tests/integration/final.test.js
+
+---
+
+## Dependencies & Execution Order
+
+### Phase Dependencies
+
+- **Setup (Phase 1)**: No dependencies - can start immediately
+- **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories
+- **User Stories (Phase 3+)**: All depend on Foundational phase completion
+  - User stories can then proceed in parallel (if staffed)
+  - Or sequentially in priority order (P1 → P2 → P3)
+- **Polish (Final Phase)**: Depends on all desired user stories being complete
+
+### User Story Dependencies
+
+- **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No dependencies on other stories
+- **User Story 2 (P2)**: Can start after Foundational (Phase 2) - May build upon US1 calculator engine
+- **User Story 3 (P3)**: Can start after Foundational (Phase 2) - May build upon US1/US2 calculator engine
+- **User Story 4 (P2)**: Can start after Foundational (Phase 2) - Interacts with UI module
+- **User Story 5 (P2)**: Can start after Foundational (Phase 2) - Affects UI presentation
+
+### Within Each User Story
+
+- Tests (if included) MUST be written and FAIL before implementation
+- Models before services
+- Services before endpoints
+- Core implementation before integration
+- Story complete before moving to next priority
+
+### Parallel Opportunities
+
+- All Setup tasks marked [P] can run in parallel
+- All Foundational tasks marked [P] can run in parallel (within Phase 2)
+- Once Foundational phase completes, all user stories can start in parallel (if team capacity allows)
+- All tests for a user story marked [P] can run in parallel
+- Models within a story marked [P] can run in parallel
+- Different user stories can be worked on in parallel by different team members
+
+---
+
+## Parallel Example: User Story 1
+
+```bash
+# Launch all tests for User Story 1 together (if tests requested):
+Task: "Unit test for basic arithmetic operations in tests/unit/calculator.test.js"
+Task: "Integration test for UI interaction in tests/integration/ui.test.js"
+
+# Launch all components for User Story 1 together:
+Task: "Create calculator engine for basic operations in js/calculator.js"
+Task: "Implement UI for input/output fields in index.html"
+Task: "Implement UI for arithmetic buttons in index.html"
+```
+
+---
+
+## Implementation Strategy
+
+### MVP First (User Story 1 Only)
+
+1. Complete Phase 1: Setup
+2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
+3. Complete Phase 3: User Story 1
+4. **STOP and VALIDATE**: Test User Story 1 independently
+5. Deploy/demo if ready
+
+### Incremental Delivery
+
+1. Complete Setup + Foundational → Foundation ready
+2. Add User Story 1 → Test independently → Deploy/Demo (MVP!)
+3. Add User Story 2 → Test independently → Deploy/Demo
+4. Add User Story 3 → Test independently → Deploy/Demo
+5. Add User Story 4 → Test independently → Deploy/Demo
+6. Add User Story 5 → Test independently → Deploy/Demo
+7. Each story adds value without breaking previous stories
+
+### Parallel Team Strategy
+
+With multiple developers:
+
+1. Team completes Setup + Foundational together
+2. Once Foundational is done:
+   - Developer A: User Story 1
+   - Developer B: User Story 2
+   - Developer C: User Story 3
+   - Developer D: User Story 4
+   - Developer E: User Story 5
+3. Stories complete and integrate independently
+
+---
+
+## Notes
+
+- [P] tasks = different files, no dependencies
+- [Story] label maps task to specific user story for traceability
+- Each user story should be independently completable and testable
+- Verify tests fail before implementing
+- Commit after each task or logical group
+- Stop at any checkpoint to validate story independently
+- Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
