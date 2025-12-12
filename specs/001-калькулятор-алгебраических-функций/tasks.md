@@ -20,19 +20,18 @@ description: "Task list for implementation of algebraic calculator web applicati
 
 ## Path Conventions
 
-- **Single project**: `index.html`, `css/`, `js/`, `tests/` at repository root
+- **Single project**: `index.html`, `style.css`, `script.js`, `tests/` at repository root
 - Paths shown below assume web project - adjust based on plan.md structure
 
 ## Phase 1: Setup (Shared Infrastructure)
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan in root directory
-- [ ] T002 [P] Create basic HTML structure in index.html
-- [ ] T003 [P] Create CSS directory and basic style.css file in css/style.css
-- [ ] T004 [P] Create JS directory and main.js file in js/main.js
-- [ ] T005 [P] Create LIB directory for dependencies in lib/
-- [ ] T006 [P] Create TESTS directory structure in tests/unit/ and tests/integration/
+- [ ] T001 Create basic project structure with index.html, style.css, script.js in root directory
+- [ ] T002 [P] Create index.html with basic HTML5 structure in index.html
+- [ ] T003 [P] Create style.css with empty stylesheet in style.css
+- [ ] T004 [P] Create script.js with basic structure in script.js
+- [ ] T005 [P] Create tests directory structure in tests/unit/ and tests/integration/
 
 ---
 
@@ -42,15 +41,15 @@ description: "Task list for implementation of algebraic calculator web applicati
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Setup basic HTML structure with calculator interface elements in index.html
-- [ ] T008 [P] Implement CSS styling for responsive layout in css/style.css
-- [ ] T009 [P] Create JavaScript module structure in js/calculator.js
-- [ ] T010 [P] Create UI module in js/ui.js
-- [ ] T011 [P] Create locale module in js/locale.js
-- [ ] T012 [P] Integrate math.js library in lib/math.js
-- [ ] T013 [P] Create parser module in lib/parser.js
-- [ ] T014 Create data model structures based on data-model.md in js/models/
-- [ ] T015 Setup error handling and logging in js/utils/errorHandler.js
+- [ ] T006 Setup CDN link for math.js in index.html
+- [ ] T007 Create CSS reset and basic layout structure in style.css
+- [ ] T008 Initialize JavaScript module structure in script.js
+- [ ] T009 Create Calculator class with basic structure in script.js
+- [ ] T010 Setup error handling framework in script.js
+- [ ] T011 Create Russian localization framework in script.js
+- [ ] T012 Add basic calculator UI elements to index.html
+- [ ] T013 Implement expression and result data models based on data-model.md in script.js
+- [ ] T014 Setup keyboard event listeners in script.js
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -64,18 +63,18 @@ description: "Task list for implementation of algebraic calculator web applicati
 
 ### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T016 [P] [US1] Unit test for basic arithmetic operations in tests/unit/calculator.test.js
-- [ ] T017 [P] [US1] Integration test for UI interaction in tests/integration/ui.test.js
+- [ ] T015 [P] [US1] Unit test for basic arithmetic operations in tests/unit/calculator.test.js
+- [ ] T016 [P] [US1] Integration test for UI interaction in tests/integration/ui.test.js
 
 ### Implementation for User Story 1
 
-- [ ] T018 [P] [US1] Create calculator engine for basic operations in js/calculator.js
-- [ ] T019 [US1] Implement UI for input/output fields in index.html
-- [ ] T020 [US1] Implement UI for arithmetic buttons in index.html
-- [ ] T021 [US1] Connect UI buttons to calculator engine in js/ui.js
-- [ ] T022 [US1] Add keyboard input support for arithmetic operations in js/ui.js
-- [ ] T023 [US1] Add basic error handling for arithmetic operations in js/calculator.js
-- [ ] T024 [US1] Add Russian localization for basic errors in js/locale.js
+- [ ] T017 [P] [US1] Implement basic arithmetic operations in Calculator class in script.js
+- [ ] T018 [US1] Add buttons for arithmetic operations (+, -, *, /) to index.html
+- [ ] T019 [US1] Add display fields for expression and result to index.html
+- [ ] T020 [US1] Connect arithmetic buttons to Calculator class in script.js
+- [ ] T021 [US1] Add keyboard support for arithmetic operations in script.js
+- [ ] T022 [US1] Add basic error handling for arithmetic operations in script.js
+- [ ] T023 [US1] Add Russian localization for basic errors in script.js
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -89,16 +88,16 @@ description: "Task list for implementation of algebraic calculator web applicati
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T025 [P] [US2] Unit test for parentheses handling in tests/unit/calculator.test.js
-- [ ] T026 [P] [US2] Integration test for complex expressions in tests/integration/ui.test.js
+- [ ] T024 [P] [US2] Unit test for parentheses handling in tests/unit/calculator.test.js
+- [ ] T025 [P] [US2] Integration test for complex expressions in tests/integration/ui.test.js
 
 ### Implementation for User Story 2
 
-- [ ] T027 [P] [US2] Enhance calculator engine to handle parentheses in js/calculator.js
-- [ ] T028 [P] [US2] Add parentheses buttons to UI in index.html
-- [ ] T029 [US2] Update expression parser to handle operator precedence in lib/parser.js
-- [ ] T030 [US2] Add keyboard input support for parentheses in js/ui.js
-- [ ] T031 [US2] Add error handling for unmatched parentheses in js/calculator.js
+- [ ] T026 [P] [US2] Enhance Calculator class to handle parentheses in script.js
+- [ ] T027 [P] [US2] Add parentheses buttons to UI in index.html
+- [ ] T028 [US2] Update expression parser to handle operator precedence in script.js
+- [ ] T029 [US2] Add keyboard support for parentheses in script.js
+- [ ] T030 [US2] Add error handling for unmatched parentheses in script.js
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -112,19 +111,20 @@ description: "Task list for implementation of algebraic calculator web applicati
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T032 [P] [US3] Unit test for advanced math functions in tests/unit/calculator.test.js
-- [ ] T033 [P] [US3] Integration test for advanced function UI in tests/integration/ui.test.js
+- [ ] T031 [P] [US3] Unit test for advanced math functions in tests/unit/calculator.test.js
+- [ ] T032 [P] [US3] Integration test for advanced function UI in tests/integration/ui.test.js
 
 ### Implementation for User Story 3
 
-- [ ] T034 [P] [US3] Enhance calculator engine with exponentiation in js/calculator.js
-- [ ] T035 [P] [US3] Add trigonometric functions to calculator engine in js/calculator.js
-- [ ] T036 [P] [US3] Add logarithmic functions to calculator engine in js/calculator.js
-- [ ] T037 [P] [US3] Add constants (π, e) to calculator engine in js/calculator.js
-- [ ] T038 [P] [US3] Add square root function to calculator engine in js/calculator.js
+- [ ] T033 [P] [US3] Implement exponentiation function in Calculator class in script.js
+- [ ] T034 [P] [US3] Implement trigonometric functions (sin, cos, tan) in Calculator class in script.js
+- [ ] T035 [P] [US3] Implement inverse trigonometric functions (asin, acos, atan) in Calculator class in script.js
+- [ ] T036 [P] [US3] Implement logarithmic functions (ln, log) in Calculator class in script.js
+- [ ] T037 [P] [US3] Implement constants (π, e) in Calculator class in script.js
+- [ ] T038 [P] [US3] Implement square root function in Calculator class in script.js
 - [ ] T039 [US3] Add buttons for advanced functions to UI in index.html
-- [ ] T040 [US3] Add keyboard input support for advanced functions in js/ui.js
-- [ ] T041 [US3] Add Russian localization for advanced function errors in js/locale.js
+- [ ] T040 [US3] Add keyboard support for advanced functions in script.js
+- [ ] T041 [US3] Add Russian localization for advanced function errors in script.js
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -143,10 +143,10 @@ description: "Task list for implementation of algebraic calculator web applicati
 
 ### Implementation for User Story 4
 
-- [ ] T044 [US4] Enhance UI module with comprehensive keyboard support in js/ui.js
-- [ ] T045 [US4] Add keyboard event listeners for all calculator functions in js/ui.js
-- [ ] T046 [US4] Implement keyboard shortcuts for all buttons in js/ui.js
-- [ ] T047 [US4] Add input validation for keyboard input in js/ui.js
+- [ ] T044 [US4] Enhance UI module with comprehensive keyboard support in script.js
+- [ ] T045 [US4] Add keyboard event listeners for all calculator functions in script.js
+- [ ] T046 [US4] Implement keyboard shortcuts for all buttons in script.js
+- [ ] T047 [US4] Add input validation for keyboard input in script.js
 
 **Checkpoint**: User Story 4 should now be functional and work independently
 
@@ -165,11 +165,11 @@ description: "Task list for implementation of algebraic calculator web applicati
 
 ### Implementation for User Story 5
 
-- [ ] T050 [P] [US5] Create mobile-specific CSS in css/mobile.css
-- [ ] T051 [P] [US5] Create desktop-specific CSS in css/desktop.css
-- [ ] T052 [US5] Implement responsive design for calculator UI in index.html and css/style.css
-- [ ] T053 [US5] Optimize button sizes for touch devices in css/style.css
-- [ ] T054 [US5] Add media queries for different screen sizes in css/style.css
+- [ ] T050 [P] [US5] Implement responsive CSS layout in style.css
+- [ ] T051 [P] [US5] Create mobile-specific styles in style.css
+- [ ] T052 [US5] Implement responsive design for calculator UI in index.html and style.css
+- [ ] T053 [US5] Optimize button sizes for touch devices in style.css
+- [ ] T054 [US5] Add media queries for different screen sizes in style.css
 
 **Checkpoint**: User Story 5 should now be functional and work independently
 
@@ -180,15 +180,15 @@ description: "Task list for implementation of algebraic calculator web applicati
 **Purpose**: Improvements that affect multiple user stories
 
 - [ ] T055 [P] Documentation updates in README.md
-- [ ] T056 Add accessibility features in index.html and css/style.css
-- [ ] T057 Performance optimization across all modules in js/calculator.js
+- [ ] T056 Implement accessibility features in index.html and style.css
+- [ ] T057 Performance optimization across all modules in script.js
 - [ ] T058 [P] Additional unit tests (if requested) in tests/unit/
-- [ ] T059 Add support for angle units (degrees/radians) for trigonometric functions in js/calculator.js
-- [ ] T060 Add UI controls for angle unit selection in index.html
-- [ ] T061 Add Russian localization for all interface elements in js/locale.js
+- [ ] T059 Add support for angle units (degrees/radians) for trigonometric functions in script.js
+- [ ] T060 Add UI controls for angle unit selection in index.html and script.js
+- [ ] T061 Add Russian localization for all interface elements in script.js
 - [ ] T062 Run quickstart.md validation
-- [ ] T063 Add error boundary checks for all edge cases in js/calculator.js
-- [ ] T064 Create user manual in docs/manual.md
+- [ ] T063 Add error boundary checks for all edge cases in script.js
+- [ ] T064 Create user manual in README.md
 - [ ] T065 Final integration testing across all user stories in tests/integration/final.test.js
 
 ---
@@ -239,9 +239,9 @@ Task: "Unit test for basic arithmetic operations in tests/unit/calculator.test.j
 Task: "Integration test for UI interaction in tests/integration/ui.test.js"
 
 # Launch all components for User Story 1 together:
-Task: "Create calculator engine for basic operations in js/calculator.js"
-Task: "Implement UI for input/output fields in index.html"
-Task: "Implement UI for arithmetic buttons in index.html"
+Task: "Implement basic arithmetic operations in Calculator class in script.js"
+Task: "Add buttons for arithmetic operations (+, -, *, /) to index.html"
+Task: "Add display fields for expression and result to index.html"
 ```
 
 ---

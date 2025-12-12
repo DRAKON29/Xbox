@@ -1,62 +1,44 @@
-# Implementation Plan: Калькулятор с поддержкой алгебраических и математических функций
+# Implementation Plan: [FEATURE]
 
-**Branch**: `001-калькулятор-алгебраических-функций` | **Date**: 2025-12-13 | **Spec**: [link]
-**Input**: Feature specification from `/specs/001-калькулятор-алгебраических-функций/spec.md`
+**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
+**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
 **Note**: This template is filled in by the `/speckit.plan` command. See `.specify/templates/commands/plan.md` for the execution workflow.
 
 ## Summary
 
-Разработка веб-приложения-калькулятора с поддержкой алгебраических и математических функций, реализованного как одностраничное приложение (SPA), использующее HTML5, CSS3 и JavaScript. Приложение будет поддерживать базовые и расширенные математические операции, включая тригонометрические функции, логарифмы и константы, с интерфейсом, полностью на русском языке. Архитектура основана на разделении математического ядра и пользовательского интерфейса, с возможностью расширения для будущих функций.
+[Extract from feature spec: primary requirement + technical approach from research]
 
 ## Technical Context
 
-**Language/Version**: JavaScript ES6+, HTML5, CSS3 or NEEDS CLARIFICATION
-**Primary Dependencies**: math.js для вычислений, возможно Vue.js/React для интерфейса or NEEDS CLARIFICATION
-**Storage**: N/A (SPA без бэкенда)
-**Testing**: Unit-тесты для математических функций, интеграционные тесты для интерфейса
-**Target Platform**: Современные веб-браузеры (Chrome, Firefox, Safari, Edge), мобильные устройства
-**Project Type**: web - веб-приложение
-**Performance Goals**: Время отклика системы на ввод выражения составляет менее 1 секунды (SC-004)
-**Constraints**: <200ms время отклика интерфейса, <1MB размер пакета, полностью клиентская обработка
-**Scale/Scope**: Поддержка до 10,000 пользователей одновременно (статический хостинг), неограниченное количество вычислений
+<!--
+  ACTION REQUIRED: Replace the content in this section with the technical details
+  for the project. The structure here is presented in advisory capacity to guide
+  the iteration process.
+-->
+
+**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
+**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
+**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
+**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
+**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Project Type**: [single/web/mobile - determines source structure]  
+**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
+**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
+**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-### Соответствие принципам конституции проекта:
-
-1. **Функциональность** (I):
-   - Приложение должно корректно выполнять все указанные математические операции (проверка: все FR-001-FR-004)
-   - Алгебраические выражения с приоритетами операций должны вычисляться корректно (FR-002)
-   - Все алгоритмы должны быть протестированы на точность и корректность результатов
-
-2. **Интерфейс** (II):
-   - Калькулятор должен иметь адаптивный дизайн, работающий на мобильных устройствах и десктопах (FR-009)
-   - Интерфейс должен включать поле ввода выражения и отдельное поле для отображения результата (FR-006)
-   - Приложение должно предоставлять кнопки для всех поддерживаемых функций и операций (FR-005)
-   - Должна быть поддержка ввода с клавиатуры (FR-005)
-
-3. **Безопасность и обработка ошибок** (III):
-   - Приложение должно надежно обрабатывать все виды пользовательского ввода (FR-007)
-   - В каждом случае должно показываться понятное сообщение об ошибке на русском языке (FR-007)
-   - Обработка ошибок должна быть предусмотрена на всех уровнях приложения (FR-007)
-
-4. **Локализация** (IV):
-   - Все элементы пользовательского интерфейса должны быть на русском языке (SC-005)
-   - Локализация должна быть полной (SC-005)
-
-5. **Качество** (V):
-   - Все функции калькулятора должны быть протестированы на корректность работы (проверка: SC-001-SC-005)
-   - Необходимо обеспечить высокое качество кода и стабильность приложения
+[Gates determined based on constitution file]
 
 ## Project Structure
 
 ### Documentation (this feature)
 
 ```text
-specs/001-калькулятор-алгебраических-функций/
+specs/[###-feature]/
 ├── plan.md              # This file (/speckit.plan command output)
 ├── research.md          # Phase 0 output (/speckit.plan command)
 ├── data-model.md        # Phase 1 output (/speckit.plan command)
@@ -66,36 +48,51 @@ specs/001-калькулятор-алгебраических-функций/
 ```
 
 ### Source Code (repository root)
+<!--
+  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
+  for this feature. Delete unused options and expand the chosen structure with
+  real paths (e.g., apps/admin, packages/something). The delivered plan must
+  not include Option labels.
+-->
 
 ```text
-index.html                 # Главная страница приложения
-css/
-├── style.css              # Стили интерфейса
-├── mobile.css             # Стили для мобильных устройств
-└── desktop.css            # Стили для десктопов
-js/
-├── main.js                # Основной скрипт приложения
-├── calculator.js          # Математическое ядро
-├── ui.js                  # Управление интерфейсом
-└── locale.js              # Локализация интерфейса
-lib/
-├── math.js                # Библиотека для вычислений (если используется внешняя)
-└── parser.js              # Парсер математических выражений
+# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+src/
+├── models/
+├── services/
+├── cli/
+└── lib/
+
 tests/
-├── unit/
-│   ├── calculator.test.js # Тесты математических функций
-│   └── parser.test.js     # Тесты парсера
-└── integration/
-    └── ui.test.js         # Тесты интерфейса
-README.md                  # Документация проекта
+├── contract/
+├── integration/
+└── unit/
+
+# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+backend/
+├── src/
+│   ├── models/
+│   ├── services/
+│   └── api/
+└── tests/
+
+frontend/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   └── services/
+└── tests/
+
+# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
+api/
+└── [same as backend above]
+
+ios/ or android/
+└── [platform-specific structure: feature modules, UI flows, platform tests]
 ```
 
-**Structure Decision**: Выбрана веб-архитектура с разделением на интерфейс и математическое ядро. Основные компоненты:
-- index.html: точка входа в приложение
-- css/: стили для различных устройств
-- js/: основная логика приложения
-- lib/: библиотеки и вспомогательные модули
-- tests/: юнит и интеграционные тесты
+**Structure Decision**: [Document the selected structure and reference the real
+directories captured above]
 
 ## Complexity Tracking
 
