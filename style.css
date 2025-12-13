@@ -1,0 +1,118 @@
+/* CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Скрывать элементы только для скринридеров */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.calculator {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.display {
+    margin-bottom: 20px;
+}
+
+#expression {
+    width: 100%;
+    padding: 10px;
+    font-size: 1.5em;
+    text-align: right;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+}
+
+#result {
+    padding: 10px;
+    font-size: 1.5em;
+    text-align: right;
+    min-height: 30px;
+    background-color: #e9e9e9;
+    border-radius: 5px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: 15px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #e0e0e0;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.operator {
+    background-color: #f8f8f8;
+    color: #d35400;
+}
+
+.function {
+    background-color: #ecf0f1;
+    color: #2980b9;
+}
+
+.equals {
+    background-color: #27ae60;
+    color: white;
+}
+
+.clear {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* Адаптивный дизайн */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 10px;
+        margin: 10px;
+    }
+    
+    button {
+        padding: 12px;
+        font-size: 1em;
+    }
+}
